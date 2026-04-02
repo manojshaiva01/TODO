@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Todo - Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header glass">
+      <div class="header-left">
+        <h1>🎤 Voice Todo</h1>
+        <div class="clock" id="clock"></div>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+      </div>
+    </header>
+
+    <!-- Input Section -->
+    <section class="input-section glass">
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="What needs to be done? Press mic to speak..." maxlength="200">
+        <button class="voice-btn" id="voiceBtn" title="Voice Input">🎤</button>
+        <button class="add-btn" id="addBtn" title="Add Task">➕</button>
+      </div>
+      <div class="task-options">
+        <input type="datetime-local" id="reminderInput" placeholder="Reminder">
+        <button class="clear-btn" id="clearBtn">Clear All</button>
+      </div>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="filter-section glass">
+      <div class="search-group">
+        <input type="text" id="searchInput" placeholder="Search tasks...">
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats glass">
+      <span id="statsPending">Pending: 0</span>
+      <span id="statsCompleted">Completed: 0</span>
+    </section>
+
+    <!-- Task List -->
+    <main class="task-list" id="taskList">
+      <!-- Tasks will be dynamically added here -->
+    </main>
+
+    <!-- No tasks message -->
+    <div class="no-tasks glass" id="noTasks">
+      <p>🎉 No tasks yet! Add one above or use voice input.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
